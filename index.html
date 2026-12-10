@@ -34,11 +34,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b2a4a;transition:bac
 #arch .par{position:absolute;inset:-24px;transform:translate(calc(var(--mx)*-14px),calc(var(--my)*-10px));transition:transform .4s ease-out}
 .scene{position:absolute;inset:0;opacity:0;transform:scale(1.18);transition:opacity 1.2s ease,transform 2.4s var(--ease)}
 .scene.on{opacity:1;transform:scale(1);transition-delay:.25s,.1s}
-.scene svg,.scene img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .scene.on svg{animation:kb 22s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translate(-6px,-4px)}}
-.scene img{object-fit:cover;opacity:0;transition:opacity 1s}
-.scene img.ok{opacity:1}
 #arch::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 5px rgba(255,255,255,.12),inset 0 -120px 120px -60px rgba(0,0,0,.35);pointer-events:none}
 #band{height:28px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cpath d='M0 14L14 0L28 14L14 28Z M28 14L42 0L56 14L42 28Z' fill='none' stroke='black' stroke-width='2.4'/%3E%3Ccircle cx='28' cy='14' r='3'/%3E%3C/svg%3E") 0 0/auto 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cpath d='M0 14L14 0L28 14L14 28Z M28 14L42 0L56 14L42 28Z' fill='none' stroke='black' stroke-width='2.4'/%3E%3Ccircle cx='28' cy='14' r='3'/%3E%3C/svg%3E") 0 0/auto 100% repeat-x;left:0;width:1600px}
 
@@ -186,7 +184,7 @@ p{margin:0;font-size:25px;line-height:1.55;opacity:.92}
       <g fill="#ffd98a" opacity=".85"><rect x="510" y="540" width="8" height="10"/><rect x="528" y="560" width="8" height="10"/><rect x="510" y="590" width="8" height="10"/><rect x="528" y="620" width="8" height="10"/><rect x="562" y="610" width="8" height="10"/><rect x="580" y="640" width="8" height="10"/><rect x="510" y="660" width="8" height="10"/></g>
       <path d="M0 740h600v60H0Z" fill="#0b2342"/>
       <g fill="#0f5c52"><circle cx="30" cy="728" r="34"/><circle cx="90" cy="745" r="28"/><circle cx="330" cy="742" r="30"/><circle cx="560" cy="735" r="36"/><circle cx="505" cy="752" r="26"/></g>
-    </svg><img alt="" data-photo="1"></div>
+    </svg></div>
 
     <!-- 2. Великий шёлковый путь -->
     <div class="scene" data-scene="1"><svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
@@ -222,7 +220,7 @@ p{margin:0;font-size:25px;line-height:1.55;opacity:.92}
       <g fill="#1d1233"><circle cx="96" cy="568" r="0"/></g>
       <path d="M0 740q150-40 300-10t300-20V800H0Z" fill="#2a1226"/>
       <g fill="#ffe7a1" opacity=".8"><circle cx="40" cy="700" r="2"/><circle cx="130" cy="715" r="2"/><circle cx="240" cy="705" r="2"/><circle cx="360" cy="720" r="2"/><circle cx="470" cy="706" r="2"/><circle cx="560" cy="716" r="2"/></g>
-    </svg><img alt="" data-photo="2"></div>
+    </svg></div>
 
     <!-- 3. Хазрати-Имам -->
     <div class="scene" data-scene="2"><svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
@@ -262,7 +260,7 @@ p{margin:0;font-size:25px;line-height:1.55;opacity:.92}
       <rect y="750" width="600" height="50" fill="#d8c08c"/>
       <g fill="#0a5a45"><path d="M92 750c-10-60-6-120 0-170 6 50 10 110 0 170Z"/><path d="M510 750c-10-60-6-120 0-170 6 50 10 110 0 170Z"/></g>
       <g stroke="#b08a3e" stroke-width="2" opacity=".6"><path d="M200 768h200M170 780h260"/></g>
-    </svg><img alt="" data-photo="3"></div>
+    </svg></div>
 
     <!-- 4. Площадь Независимости -->
     <div class="scene" data-scene="3"><svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
@@ -301,7 +299,7 @@ p{margin:0;font-size:25px;line-height:1.55;opacity:.92}
       <rect y="760" width="600" height="40" fill="#8fd0e6"/>
       <g stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"><path d="M70 760q40-70 80 0M450 760q40-70 80 0M30 770q50-90 100 0M470 770q50-90 100 0M200 765q20-34 40 0M360 765q20-34 40 0"/></g>
       <g fill="#1e8a3c" opacity=".9"><circle cx="20" cy="760" r="26"/><circle cx="580" cy="760" r="26"/></g>
-    </svg><img alt="" data-photo="4"></div>
+    </svg></div>
 
     <!-- 5. Метро -->
     <div class="scene" data-scene="4"><svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
@@ -312,9 +310,89 @@ p{margin:0;font-size:25px;line-height:1.55;opacity:.92}
       </defs>
       <rect width="600" height="800" fill="url(#g5)"/>
       <g id="metro"></g>
-    </svg><img alt="" data-photo="5"></div>
+    </svg></div>
 
-    <!-- 6. Финал: вечерний Ташкент -->
+    <!-- 6. Чорсу -->
+    <div class="scene" data-scene="5"><svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb86b"/><stop offset=".5" stop-color="#ffe0a8"/><stop offset="1" stop-color="#fff4de"/></linearGradient>
+        <linearGradient id="dm7" x1="0" x2="1"><stop offset="0" stop-color="#0a6f8c"/><stop offset=".45" stop-color="#35d0d6"/><stop offset="1" stop-color="#0a6f8c"/></linearGradient>
+        <pattern id="tl7" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#0e5f86"/><path d="M11 2l9 9-9 9-9-9Z" fill="none" stroke="#7fe3ea" stroke-width="1.4"/><circle cx="11" cy="11" r="2" fill="#f2d28b"/></pattern>
+        <pattern id="sa7" width="34" height="10" patternUnits="userSpaceOnUse"><rect width="17" height="10" fill="#c8302f"/><rect x="17" width="17" height="10" fill="#fff4de"/></pattern>
+        <pattern id="sb7" width="34" height="10" patternUnits="userSpaceOnUse"><rect width="17" height="10" fill="#1e9a4a"/><rect x="17" width="17" height="10" fill="#fff4de"/></pattern>
+        <pattern id="sc7" width="34" height="10" patternUnits="userSpaceOnUse"><rect width="17" height="10" fill="#f08a1c"/><rect x="17" width="17" height="10" fill="#fff4de"/></pattern>
+        <linearGradient id="wl7" x1="0" x2="1"><stop offset="0" stop-color="#d9b97a"/><stop offset=".5" stop-color="#f0dcab"/><stop offset="1" stop-color="#c9a762"/></linearGradient>
+      </defs>
+      <rect width="600" height="800" fill="url(#g7)"/>
+      <circle cx="500" cy="130" r="70" fill="#fff1c4" opacity=".8"/>
+      <path d="M96 440C96 290 190 196 300 196S504 290 504 440Z" fill="url(#dm7)"/>
+      <g stroke="#0a5a74" stroke-opacity=".5" stroke-width="2" fill="none"><path d="M300 196V440M300 196C250 250 226 340 226 440M300 196C350 250 374 340 374 440M300 196C272 260 262 350 262 440M300 196C328 260 338 350 338 440"/></g>
+      <rect x="298" y="152" width="4" height="48" fill="#d9a93f"/><circle cx="300" cy="148" r="8" fill="#d9a93f"/>
+      <rect x="80" y="440" width="440" height="34" fill="url(#tl7)"/>
+      <rect x="50" y="474" width="500" height="150" fill="url(#wl7)"/>
+      <g fill="#0e5f86"><path d="M72 624v-80a22 22 0 0 1 44 0v80Z"/><path d="M142 624v-80a22 22 0 0 1 44 0v80Z"/><path d="M212 624v-80a22 22 0 0 1 44 0v80Z"/><path d="M344 624v-80a22 22 0 0 1 44 0v80Z"/><path d="M414 624v-80a22 22 0 0 1 44 0v80Z"/><path d="M484 624v-80a22 22 0 0 1 44 0v80Z"/></g>
+      <path d="M268 624v-100a32 32 0 0 1 64 0v100Z" fill="#0b2a4a"/>
+      <g stroke="#b08a3e" stroke-width="2" opacity=".5"><path d="M50 500h500"/></g>
+      <!-- прилавки -->
+      <rect x="0" y="624" width="600" height="176" fill="#e6c48a"/>
+      <g>
+        <rect x="14" y="590" width="180" height="40" fill="url(#sa7)"/><rect x="14" y="630" width="180" height="108" fill="#7a4326"/>
+        <rect x="210" y="580" width="180" height="40" fill="url(#sb7)"/><rect x="210" y="620" width="180" height="118" fill="#7a4326"/>
+        <rect x="406" y="590" width="180" height="40" fill="url(#sc7)"/><rect x="406" y="630" width="180" height="108" fill="#7a4326"/>
+        <g stroke="#5d3019" stroke-width="3"><path d="M24 630v108M184 630v108M220 620v118M380 620v118M416 630v108M576 630v108"/></g>
+      </g>
+      <!-- гранаты -->
+      <g fill="#c0262d"><circle cx="40" cy="650" r="13"/><circle cx="68" cy="654" r="13"/><circle cx="96" cy="650" r="13"/><circle cx="54" cy="676" r="13"/><circle cx="82" cy="678" r="13"/><circle cx="110" cy="676" r="13"/><circle cx="140" cy="660" r="13"/><circle cx="160" cy="684" r="13"/></g>
+      <g fill="#8e1a20"><circle cx="40" cy="640" r="3"/><circle cx="68" cy="644" r="3"/><circle cx="96" cy="640" r="3"/><circle cx="140" cy="650" r="3"/></g>
+      <!-- лепёшки -->
+      <g><ellipse cx="300" cy="700" rx="68" ry="16" fill="#c98a42"/><ellipse cx="300" cy="684" rx="68" ry="16" fill="#d9a35a"/><ellipse cx="300" cy="668" rx="68" ry="16" fill="#e8b66d"/><ellipse cx="300" cy="652" rx="68" ry="16" fill="#f0c47e"/><ellipse cx="300" cy="652" rx="26" ry="6" fill="#d9a35a"/><ellipse cx="300" cy="652" rx="46" ry="10" fill="none" stroke="#c98a42" stroke-width="2" stroke-dasharray="3 5"/></g>
+      <g><ellipse cx="222" cy="720" rx="12" ry="4" fill="#c98a42" opacity="0"/></g>
+      <!-- дыни и виноград -->
+      <g fill="#f3c64a"><ellipse cx="444" cy="662" rx="26" ry="18"/><ellipse cx="496" cy="668" rx="26" ry="18"/><ellipse cx="548" cy="662" rx="22" ry="16"/></g>
+      <g stroke="#c99a1a" stroke-width="2" fill="none" opacity=".7"><path d="M430 660q14 10 28 0M482 666q14 10 28 0"/></g>
+      <g fill="#6a2c91"><circle cx="440" cy="700" r="8"/><circle cx="456" cy="700" r="8"/><circle cx="472" cy="700" r="8"/><circle cx="448" cy="714" r="8"/><circle cx="464" cy="714" r="8"/><circle cx="456" cy="728" r="8"/></g>
+      <g fill="#7ac143"><circle cx="520" cy="702" r="8"/><circle cx="536" cy="702" r="8"/><circle cx="552" cy="702" r="8"/><circle cx="528" cy="716" r="8"/><circle cx="544" cy="716" r="8"/><circle cx="536" cy="730" r="8"/></g>
+      <path d="M0 738h600v62H0Z" fill="#b98c54"/>
+      <g stroke="#9b7340" stroke-width="2" opacity=".6"><path d="M0 760h600M0 782h600M100 738v62M260 738v62M420 738v62M560 738v62"/></g>
+    </svg></div>
+
+    <!-- 7. Театр Навои -->
+    <div class="scene" data-scene="6"><svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="g8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f2e"/><stop offset=".55" stop-color="#26356b"/><stop offset="1" stop-color="#e8a463"/></linearGradient>
+        <linearGradient id="wl8" x1="0" x2="1"><stop offset="0" stop-color="#d8bd86"/><stop offset=".5" stop-color="#f6e7c2"/><stop offset="1" stop-color="#d0b27a"/></linearGradient>
+        <radialGradient id="gw8"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".8"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+        <pattern id="tl8" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#12527a"/><path d="M11 2l9 9-9 9-9-9Z" fill="none" stroke="#7fe3ea" stroke-width="1.3"/><circle cx="11" cy="11" r="2" fill="#f2d28b"/></pattern>
+      </defs>
+      <rect width="600" height="800" fill="url(#g8)"/>
+      <g class="tw" fill="#fff"><circle cx="60" cy="70" r="2"/><circle cx="150" cy="130" r="1.6"/><circle cx="250" cy="60" r="2"/><circle cx="350" cy="110" r="1.5"/><circle cx="440" cy="60" r="2"/><circle cx="540" cy="150" r="1.6"/><circle cx="90" cy="220" r="1.5"/><circle cx="520" cy="240" r="1.5"/></g>
+      <circle cx="490" cy="120" r="30" fill="#fff1c4"/><circle cx="490" cy="120" r="90" fill="url(#gw8)" opacity=".4"/>
+      <!-- здание -->
+      <rect x="20" y="480" width="560" height="240" fill="url(#wl8)"/>
+      <rect x="20" y="472" width="560" height="12" fill="#c9a762"/>
+      <rect x="130" y="404" width="340" height="316" fill="url(#wl8)"/>
+      <path d="M108 404L300 316L492 404Z" fill="#ead7a8"/>
+      <path d="M152 396L300 330L448 396Z" fill="url(#tl8)"/>
+      <circle cx="300" cy="372" r="16" fill="#d9a93f"/><circle cx="300" cy="372" r="9" fill="#12527a"/>
+      <rect x="108" y="398" width="384" height="14" fill="#c9a762"/>
+      <!-- свет между колоннами -->
+      <g fill="#ffcf7a"><rect x="172" y="440" width="38" height="200"/><rect x="232" y="440" width="38" height="200"/><rect x="292" y="440" width="38" height="200"/><rect x="352" y="440" width="38" height="200"/><rect x="412" y="440" width="38" height="200"/></g>
+      <g fill="#fff3c4" opacity=".6"><rect x="180" y="450" width="22" height="180"/><rect x="240" y="450" width="22" height="180"/><rect x="300" y="450" width="22" height="180"/><rect x="360" y="450" width="22" height="180"/><rect x="420" y="450" width="22" height="180"/></g>
+      <g fill="url(#wl8)" stroke="#b08a3e" stroke-width="1.5"><rect x="148" y="412" width="24" height="230"/><rect x="208" y="412" width="24" height="230"/><rect x="268" y="412" width="24" height="230"/><rect x="328" y="412" width="24" height="230"/><rect x="388" y="412" width="24" height="230"/><rect x="448" y="412" width="24" height="230"/></g>
+      <g fill="#c9a762"><rect x="144" y="406" width="32" height="8"/><rect x="204" y="406" width="32" height="8"/><rect x="264" y="406" width="32" height="8"/><rect x="324" y="406" width="32" height="8"/><rect x="384" y="406" width="32" height="8"/><rect x="444" y="406" width="32" height="8"/></g>
+      <!-- окна крыльев -->
+      <g fill="#ffcf7a"><path d="M44 600v-60a16 16 0 0 1 32 0v60Z"/><path d="M92 600v-60a16 16 0 0 1 32 0v60Z"/><path d="M476 600v-60a16 16 0 0 1 32 0v60Z"/><path d="M524 600v-60a16 16 0 0 1 32 0v60Z"/>
+      <path d="M44 540v-30a16 16 0 0 1 32 0v30Z"/><path d="M92 540v-30a16 16 0 0 1 32 0v30Z"/><path d="M476 540v-30a16 16 0 0 1 32 0v30Z"/><path d="M524 540v-30a16 16 0 0 1 32 0v30Z"/></g>
+      <rect x="100" y="642" width="400" height="80" fill="#cdb27a"/>
+      <path d="M80 722h440l20 20H60Z" fill="#e8d6a8"/><path d="M60 742h480l20 20H40Z" fill="#d4bd8a"/>
+      <rect y="762" width="600" height="38" fill="#141a45"/>
+      <!-- фонари -->
+      <g><rect x="54" y="640" width="4" height="122" fill="#2b2f5a"/><circle cx="56" cy="636" r="40" fill="url(#gw8)"/><circle cx="56" cy="636" r="7" fill="#fff3c4"/>
+         <rect x="542" y="640" width="4" height="122" fill="#2b2f5a"/><circle cx="544" cy="636" r="40" fill="url(#gw8)"/><circle cx="544" cy="636" r="7" fill="#fff3c4"/></g>
+      <g stroke="#a8d8ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"><path d="M200 790q20-36 40 0M360 790q20-36 40 0M280 792q20-50 40 0"/></g>
+    </svg></div>
+
+    <!-- 8. Финал: вечерний Ташкент -->
     <div class="scene" data-scene="5"><svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
       <defs>
         <linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081b3a"/><stop offset=".4" stop-color="#20507f"/><stop offset=".7" stop-color="#e59a52"/><stop offset="1" stop-color="#f6c06a"/></linearGradient>
@@ -336,7 +414,7 @@ p{margin:0;font-size:25px;line-height:1.55;opacity:.92}
       <rect y="560" width="600" height="34" fill="#1eb4e6"/><rect y="594" width="600" height="3" fill="#ce1126"/><rect y="597" width="600" height="30" fill="#fff"/><rect y="627" width="600" height="3" fill="#ce1126"/><rect y="630" width="600" height="34" fill="#1eb53a"/><rect y="664" width="600" height="140" fill="#07182b"/>
       <circle cx="60" cy="577" r="10" fill="#fff"/><circle cx="65" cy="577" r="8.5" fill="#1eb4e6"/>
       <g fill="#fff"><circle cx="90" cy="570" r="2"/><circle cx="102" cy="570" r="2"/><circle cx="114" cy="570" r="2"/><circle cx="96" cy="582" r="2"/><circle cx="108" cy="582" r="2"/></g>
-    </svg><img alt="" data-photo="6"></div>
+    </svg></div>
   </div></div>
 
   <div id="band" class="actor"></div>
@@ -400,7 +478,27 @@ p{margin:0;font-size:25px;line-height:1.55;opacity:.92}
     </div>
   </section>
 
-  <section class="slide dark" data-i="5">
+  <section class="slide light" data-i="5">
+    <div class="col" style="left:760px;top:130px;width:720px">
+      <div class="a kicker">05 · Вкус Ташкента</div>
+      <h2 class="a">Чорсу — рынок, где бьётся сердце города</h2>
+      <div class="a rule"></div>
+      <p class="a">Под бирюзовым куполом рынка Чорсу пахнет специями, свежим хлебом и сушёными фруктами. Ташкентский плов, самса и горячие лепёшки из тандыра — вкус, который знает каждый ташкентец.</p>
+      <div class="a chips"><span class="chip">Плов</span><span class="chip">Самса</span><span class="chip">Лепёшки из тандыра</span></div>
+    </div>
+  </section>
+
+  <section class="slide dark" data-i="6">
+    <div class="col" style="left:110px;top:130px;width:740px">
+      <div class="a kicker">06 · Культура</div>
+      <h2 class="a">Театр Навои — музыка и красота в сердце города</h2>
+      <div class="a rule"></div>
+      <p class="a">Театр оперы и балета имени Алишера Навои открыт в 1947 году и выстоял во время землетрясения 1966 года. Его залы украшены резным ганчем и росписью в узбекских орнаментах.</p>
+      <div class="a chips"><span class="chip">Опера и балет</span><span class="chip">Резной ганч</span><span class="chip">Узбекские орнаменты</span></div>
+    </div>
+  </section>
+
+  <section class="slide dark" data-i="7">
     <div class="a kicker" style="left:0;width:1600px;text-align:center;top:612px">Ташкент — это мы</div>
     <h1 class="a" style="left:0;width:1600px;text-align:center;top:646px;font-size:76px">Моя родина — моя гордость</h1>
     <p class="a" style="left:300px;width:1000px;text-align:center;top:752px;font-size:22px;line-height:1.5">Гостеприимные люди, плов на огне, тёплые лепёшки из тандыра и тихие вечера под чинарами. Где бы мы ни были, наше сердце — здесь.</p>
@@ -429,12 +527,8 @@ p{margin:0;font-size:25px;line-height:1.55;opacity:.92}
 
 <script>
 /* ================== НАСТРОЙКИ ==================
-   Настоящие фото (по желанию): положите рядом с index.html папку photos/
-   с файлами 1.jpg … 6.jpg — они сами подставятся в «арки» слайдов
-   поверх рисованных сцен. Нет файла — остаётся иллюстрация.
-   Автопросмотр: интервал между слайдами в миллисекундах.            */
+   Автопросмотр: интервал между слайдами в миллисекундах. */
 const AUTOPLAY_MS = 7000;
-const PHOTO_PATH  = n => `photos/${n}.jpg`;
 
 /* Геометрия «актёров» на каждом слайде (сцена 1600×900) */
 const SLIDES = [
@@ -443,6 +537,8 @@ const SLIDES = [
  {bg:'#0d4d57',light:false, arch:{x:960,y:50,w:560,h:740},        star:{cx:420,cy:470,s:700,rot:22, o:.16,c:'#f2d28b'}, orb:{x:1230,y:430,s:1000,c:'rgba(63,208,201,.35)'},  band:{y:872,c:'#f2d28b'}},
  {bg:'#e6f0f3',light:true,  arch:{x:130,y:60,w:520,h:730},         star:{cx:660,cy:110,s:120,rot:90, o:1,  c:'#c28a1f'}, orb:{x:380,y:420,s:1000,c:'rgba(74,166,224,.3)'},   band:{y:0,  c:'#1b7fa8'}},
  {bg:'#07182b',light:false, arch:{x:900,y:60,w:620,h:720},         star:{cx:905,cy:95,s:190,rot:135,o:.6,c:'#e0b04d'}, orb:{x:1210,y:450,s:1100,c:'rgba(240,180,90,.3)'},  band:{y:872,c:'#e0b04d'}},
+ {bg:'#f8ecd6',light:true,  arch:{x:130,y:60,w:520,h:730},         star:{cx:660,cy:110,s:130,rot:30, o:1,  c:'#c0562b'}, orb:{x:390,y:430,s:1000,c:'rgba(224,120,60,.3)'},  band:{y:0,  c:'#c0562b'}},
+ {bg:'#1b1f4b',light:false, arch:{x:950,y:50,w:560,h:740},         star:{cx:330,cy:470,s:660,rot:-20,o:.14,c:'#f2d28b'}, orb:{x:1230,y:430,s:1000,c:'rgba(240,170,90,.3)'}, band:{y:872,c:'#f2d28b'}},
  {bg:'#0b2a4a',light:false, arch:{x:560,y:20,w:480,h:540},         star:{cx:800,cy:300,s:980,rot:180,o:.1, c:'#f2d28b'}, orb:{x:800,y:300,s:1200,c:'rgba(246,176,90,.35)'},  band:{y:872,c:'#1fb5b0'}}
 ];
 
@@ -472,14 +568,6 @@ addEventListener('resize',fit); fit();
   h+=`<path d="M300 ${vy+60}L120 800M300 ${vy+60}L480 800M300 ${vy+60}V800" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>`;
   g.innerHTML=h;
 })();
-
-/* Необязательные фото из папки photos/ */
-$$('img[data-photo]').forEach(img=>{
-  const n=img.dataset.photo;
-  img.onload=()=>img.classList.add('ok');
-  img.onerror=()=>img.remove();
-  img.src=PHOTO_PATH(n);
-});
 
 /* Точки навигации */
 const dots=$('#dots');
