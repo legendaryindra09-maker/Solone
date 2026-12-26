@@ -287,6 +287,17 @@ body.in-exam{overflow:hidden}
 .x-options{grid-template-columns:1fr}
 .x-banner{margin:0 10px}
 }
+#page .qb-seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--soft);border-radius:24px;padding:4px;margin:12px 0}
+.qb-seg .btn{border-color:transparent;background:none;border-radius:20px}#page .btn.on{border-color:var(--ink);background:var(--bg);color:var(--ink)}
+.qb-cols{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start;margin-top:14px}
+.qb-dom{border:1px solid var(--line);border-radius:10px;padding:4px 14px;margin-bottom:8px}.qb-line{display:flex;gap:12px;align-items:center;padding:8px 0}
+.qb-name{flex:1;display:flex;justify-content:space-between;border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0;text-align:left}
+.qb-dot{width:18px;height:18px;flex:none;border-radius:50%;border:2px solid var(--line);background:var(--bg);cursor:pointer;padding:0}.qb-dot.on{border:5px solid var(--ink)}
+.qb-sub{padding-left:30px}.qb-sub span:last-child{margin-left:auto}.qb-filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}.qb-filters select{display:block;width:100%}
+.qb-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:8px;border:1px solid var(--line);border-radius:10px}.qb-bar>b{background:var(--ink);color:var(--bg);border-radius:6px;padding:4px 13px}.qb-bar .muted{margin-left:auto}
+.qb-foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.choice.out{opacity:.4;text-decoration:line-through}
+.fig img{max-width:100%;background:#fff;border-radius:6px}
 </style>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>if (window.tailwind) tailwind.config = { important: '#vocab-root', corePlugins: { preflight: false } };</script>
@@ -313,7 +324,7 @@ const save = () => { try { localStorage.setItem('prepplus', JSON.stringify(S)); 
 let page = 'Dashboard', run = null, detail = null, subject = 'Math', search = '', bank = { track: '', section: '', topic: '', difficulty: '' }, track = 'SAT', section = '', topic = '';
 
 const attempts = () => S.sessions.flatMap((s) => s.answers);
-const byId = (id) => QUESTIONS.find((q) => q.id === id);
+const byId = (id) => QUESTIONS.find((q) => q.id === id) || { id, section: 'Reading & Writing', domain: '', topic: 'Imported', difficulty: 'MEDIUM', prompt: 'This imported question is not on this device.', choices: ['-'], answerIndex: 0, explanation: '' };
 const pct = (c, t) => (t ? Math.round((100 * c) / t) : 0);
 const bar = (v, cls = '') => `<div class="bar ${cls}"><i style="width:${Math.min(v, 100)}%"></i></div>`;
 const btn = (label, act, arg = '', cls = '', off = false) => `<button class="btn ${cls}" data-act="${act}" data-arg="${esc(arg)}" ${off ? 'disabled' : ''}>${label}</button>`;
@@ -337,8 +348,11 @@ function start(title, list, mock = false) {
   page = 'Run'; render();
 }
 
-const bankList = () => POOL.filter((q) => Object.entries(bank).every(([k, v]) => !v || q[k] === v)
-  && [q.prompt, q.passage, q.topic, ...q.choices].join(' ').toLowerCase().includes(search.toLowerCase()));
+const TABS = { 'English and Writing': (q) => q.track === 'SAT' && q.section !== 'Math', Math: (q) => q.track === 'SAT' && q.section === 'Math', IELTS: (q) => q.track === 'IELTS' };
+const qb = { tab: 'English and Writing', topics: [], diff: ['EASY', 'MEDIUM', 'HARD'], open: '', vol: 0, timed: false };
+const flag = (want, is) => !want || (want === 'yes') === is;
+const bankList = () => POOL.filter((q) => TABS[qb.tab](q) && (!qb.topics.length || qb.topics.includes(q.topic)) && qb.diff.includes(q.difficulty)
+  && flag(bank.solved, attempts().some((a) => a.q === q.id && a.ok)) && flag(bank.marked, S.marks.includes(q.id)) && flag(bank.redo, q.id in S.review));
 
 function reward(a) {
   const q = byId(a.q), today = day();
@@ -455,15 +469,20 @@ const views = {
       ${items.map(([id, r]) => `<div class="card row"><div><b>${esc(byId(Number(id)).prompt)}</b><div class="muted">${esc(byId(Number(id)).topic)}, missed ${r.misses}×</div></div><span class="pill">${r.due <= Date.now() ? 'Due now' : 'Due ' + new Date(r.due).toLocaleDateString()}</span></div>`).join('') || '<div class="card">Your queue is clear.</div>'}`;
   },
   'Question Bank'() {
-    const list = bankList();
-    const select = (key, label, values) => `<label>${label} <select id="bank-${key}"><option value="">Any</option>${[...new Set(values)].map((v) => `<option value="${esc(v)}" ${v === bank[key] ? 'selected' : ''}>${esc(['EASY', 'MEDIUM', 'HARD'].includes(v) ? v[0] + v.slice(1).toLowerCase() : v)}</option>`).join('')}</select></label>`;
-    const inTrack = POOL.filter((q) => !bank.track || q.track === bank.track);
-    const inSection = inTrack.filter((q) => !bank.section || q.section === bank.section);
-    const status = (id) => { const done = attempts().filter((a) => a.q === id && a.sel !== null); return !done.length ? 'New' : done.some((a) => a.ok) ? 'Solved' : 'Missed'; };
-    return `<div class="row"><h1>Question Bank</h1><input id="search" placeholder="Search questions" value="${esc(search)}"></div><br>
-      <div class="card"><div class="row" style="justify-content:flex-start">${select('track', 'Test', POOL.map((q) => q.track))} ${select('section', 'Section', inTrack.map((q) => q.section))} ${select('topic', 'Topic', inSection.map((q) => q.topic))} ${select('difficulty', 'Difficulty', ['EASY', 'MEDIUM', 'HARD'])}</div></div>
-      <p class="muted">${list.length} of ${POOL.length} questions</p>
-      ${list.map((q) => { const text = q.passage || (q.audioScript ? 'Listening question' : ''); return `<div class="item row"><div style="flex:1;min-width:200px"><b>${esc(q.prompt)}</b>${text ? `<div class="muted">${esc(text.length > 110 ? text.slice(0, 110) + '…' : text)}</div>` : ''}<div class="muted">${esc(q.track)}, ${esc(q.section)}, ${esc(q.topic)}, ${q.difficulty[0] + q.difficulty.slice(1).toLowerCase()}</div></div><div>${S.marks.includes(q.id) ? '★ ' : ''}<span class="pill ${status(q.id)}">${status(q.id)}</span> ${btn('Solve', 'solve', q.id, 'blue')}</div></div>`; }).join('') || '<div class="card">No questions match. Change a filter or clear the search.</div>'}`;
+    const list = bankList(), inTab = POOL.filter(TABS[qb.tab]);
+    const on = (c) => (c ? 'on' : '');
+    const sel = (k, label, a, b) => `<label>${label}<select id="bank-${k}"><option value="">All</option>${[a, b].map(([v, t]) => `<option value="${v}" ${bank[k] === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`;
+    const rows = [...new Set(inTab.map((q) => q.domain))].map((d) => {
+      const qs = inTab.filter((q) => q.domain === d), topics = [...new Set(qs.map((q) => q.topic))];
+      const all = topics.every((t) => qb.topics.includes(t));
+      return `<div class="qb-dom"><div class="qb-line"><button class="qb-dot ${on(all)}" data-act="qbDomain" data-arg="${esc(d)}" aria-label="Select ${esc(d)}" aria-pressed="${all}"></button><button class="qb-name" data-act="qbOpen" data-arg="${esc(d)}"><b>${esc(d)}</b><span class="muted">${qs.length} ${qb.open === d ? '▴' : '▾'}</span></button></div>
+        ${qb.open === d ? topics.map((t) => `<div class="qb-line qb-sub"><button class="qb-dot ${on(qb.topics.includes(t))}" data-act="qbTopic" data-arg="${esc(t)}" aria-label="Select ${esc(t)}"></button><span>${esc(t)}</span><span class="muted">${qs.filter((q) => q.topic === t).length}</span></div>`).join('') : ''}</div>`;
+    }).join('');
+    return `<div class="row"><h1>Question Bank</h1><div><label class="btn">Import PDFs<input type="file" id="qb-file" accept=".pdf" multiple hidden></label> ${POOL.some((q) => q.id > 1e10) ? btn('Remove imported', 'qbForget') : ''}</div></div><p id="qb-status" class="muted" role="status"></p><div class="qb-seg">${Object.keys(TABS).map((t) => btn(t, 'qbTab', t, on(t === qb.tab))).join('')}</div>
+      <div class="qb-cols"><section><div class="row"><h2>Select domains</h2><span class="muted">${list.length} questions</span></div>${rows}</section>
+      <section><h2>Difficulty</h2><div class="qb-seg">${['EASY', 'MEDIUM', 'HARD'].map((d) => btn(d[0] + d.slice(1).toLowerCase(), 'qbDiff', d, on(qb.diff.includes(d)))).join('')}</div>
+      <div class="qb-filters">${sel('solved', 'Solved', ['yes', 'Solved'], ['no', 'Unsolved'])}${sel('marked', 'Marked for review', ['yes', 'Marked'], ['no', 'Not marked'])}${sel('redo', 'Redo list', ['yes', 'In redo list'], ['no', 'Not in redo list'])}</div></section></div>
+      <div class="qb-foot"><span>Volume</span><div class="qb-seg">${[10, 20, 30, 40, 50, 0].map((n) => btn(n || 'All', 'qbVol', n, on(qb.vol === n))).join('')}</div><span>Mode</span><div class="qb-seg">${btn('Timed', 'qbMode', '1', on(qb.timed))}${btn('Untimed', 'qbMode', '', on(!qb.timed))}</div>${btn('Start practice session', 'qbStart', '', 'blue', !list.length)}</div>`;
   },
 };
 
@@ -481,7 +500,6 @@ const actions = {
   nav: (v) => { page = v; search = ''; detail = null; document.getElementById('side').classList.remove('open'); },
   menu: () => document.getElementById('side').classList.toggle('open'),
   subject: (v) => { subject = v; },
-  solve: (v) => { const list = bankList(); start('Question bank', list); run.i = list.findIndex((q) => q.id === Number(v)); window.scrollTo(0, 0); },
   track: (v) => { track = v; section = ''; topic = ''; },
   daily: () => start(`Today's ${subject} questions`, shuffle(POOL.filter((q) => (subject === 'Math' ? q.section === 'Math' : q.track === 'SAT' && q.section !== 'Math'))).slice(0, 5)),
   mock: () => { const p = shuffle(POOL.filter((q) => q.track === 'SAT')); start('SAT mini mock', [...p.filter((q) => q.section === 'Math').slice(0, 10), ...p.filter((q) => q.section !== 'Math').slice(0, 10)], true); },
@@ -491,6 +509,7 @@ const actions = {
   bookmarks: () => start('Bookmarked questions', S.marks.map(byId)),
   pick: (v) => {
     const id = run.ids[run.i];
+    if (run.elim && !run.answers[id]) { const o = run.out[id] || []; run.out[id] = o.includes(v) ? o.filter((x) => x !== v) : [...o, v]; if (run.pick === Number(v)) run.pick = null; return; }
     if (run.done || (!run.mock && run.answers[id])) return;
     run.pick = Number(v);
     if (run.mock) { run.picks = { ...run.picks, [id]: run.pick }; }
@@ -522,6 +541,109 @@ const actions = {
   reset: () => { if (confirm('Erase all your progress on this device?')) { ['progress', 'activity', 'falling_best'].forEach((k) => localStorage.removeItem(`prepplus_vocab_${k}_v1`)); S = fresh(); run = null; page = 'Dashboard'; } },
 };
 
+const flip = (l, v) => (l.includes(v) ? l.filter((x) => x !== v) : [...l, v]);
+const clock = () => { const t = run.limit ? Math.max(0, run.limit - Math.floor((Date.now() - run.begun) / 1000)) : Math.floor((Date.now() - run.since) / 1000);
+  return run.limit && !t ? "Time's up" : `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
+setInterval(() => { const el = document.getElementById('qb-time'); if (el && run) el.textContent = clock(); }, 500);
+Object.assign(actions, {
+  qbTab: (v) => { qb.tab = v; qb.topics = []; qb.open = ''; },
+  qbOpen: (v) => { qb.open = qb.open === v ? '' : v; },
+  qbTopic: (v) => { qb.topics = flip(qb.topics, v); },
+  qbDomain: (v) => { const t = [...new Set(POOL.filter((q) => TABS[qb.tab](q) && q.domain === v).map((q) => q.topic))]; const all = t.every((x) => qb.topics.includes(x)); qb.topics = qb.topics.filter((x) => !t.includes(x)).concat(all ? [] : t); },
+  qbDiff: (v) => { qb.diff = flip(qb.diff, v); },
+  qbVol: (v) => { qb.vol = Number(v); },
+  qbMode: (v) => { qb.timed = !!v; },
+  qbStart: () => { const list = bankList().slice(0, qb.vol || undefined); start('Question bank', list); Object.assign(run, { qb: true, out: {}, elim: false, begun: Date.now(), limit: qb.timed ? list.reduce((n, q) => n + (q.section === 'Math' ? 95 : 71), 0) : 0 }); },
+  qbElim: () => { run.elim = !run.elim; },
+  qbShuffle: () => { shuffle(run.ids); run.i = 0; run.pick = null; run.since = Date.now(); },
+  qbClear: () => { if (confirm('Leave and clear this session? Checked answers stay in your history.')) { run = null; page = 'Question Bank'; } },
+});
+async function parsePdf(doc, filename) {
+  const lines = [], heights = [];
+  for (let p = 1; p <= doc.numPages; p++) {
+    const page = await doc.getPage(p); heights[p] = page.getViewport({ scale: 1 }).height;
+    const rows = [];
+    (await page.getTextContent()).items.filter((i) => i.str.trim()).forEach((i) => {
+      const x = i.transform[4], y = i.transform[5];
+      let r = rows.find((r) => Math.abs(r.y - y) < 4);
+      if (!r) rows.push((r = { p, y, items: [] }));
+      r.items.push({ x, s: i.str });
+    });
+    rows.sort((a, b) => b.y - a.y).forEach((r) => lines.push({ p, y: r.y, t: r.items.sort((a, b) => a.x - b.x).map((i) => i.s).join(' ').replace(/\s+/g, ' ').trim() }));
+  }
+  const starts = lines.map((l, i) => (/^Question ID\s+[0-9a-f]{8}/.test(l.t) ? i : -1)).filter((i) => i >= 0);
+  return starts.map((from, n) => {
+    const b = lines.slice(from, starts[n + 1]), hex = b[0].t.match(/[0-9a-f]{8}/)[0];
+    const head = b.findIndex((l) => /^ID:\s*[0-9a-f]{8}$/.test(l.t)), ans = b.findIndex((l) => /^ID:\s*[0-9a-f]{8}\s*Answer/.test(l.t));
+    let ask = -1;
+    for (let i = head + 1; i < ans; i++) if (/^(Which |What |Based on the|According to the|As used in|It can most)/.test(b[i].t)) ask = i;
+    if (head < 0 || ans < 0 || ask < 0) return { hex, bad: true };
+    let end = ask; while (end < ans - 1 && !/\?\s*$/.test(b[end].t)) end++;
+    const blocks = [];
+    b.slice(end + 1, ans).forEach((l, i, a) => { if (!i || a[i - 1].p !== l.p || a[i - 1].y - l.y > 21) blocks.push([]); blocks[blocks.length - 1].push(l.t); });
+    const choices = blocks.map((k) => k.map((t) => t.replace(/^[A-D]\.(\s+|$)/, '')).join(' ').trim());
+    const all = b.map((l) => l.t).join('\n'), meta = b.slice(0, head).map((l) => l.t).join(' ') + ' ' + filename;
+    const letter = (all.match(/Correct Answer:\s*([A-D])/) || [])[1];
+    const r = b.findIndex((l) => /^Rationale/.test(l.t)), rest = r < 0 ? [] : b.slice(r + 1);
+    const stop = rest.findIndex((l) => /^Question Difficulty/.test(l.t));
+    if (!letter || choices.length !== 4) return { hex, bad: true, why: [!!letter, choices.length], gaps: b.slice(end + 1, ans).map((l, i, a) => (i ? Math.round(a[i - 1].y - l.y) : 0) + (/^[A-D]\./.test(l.t) ? "*" : "")).join() };
+    return { id: 1e10 + parseInt(hex, 16), track: 'SAT', section: 'Reading & Writing',
+      domain: /Central.Ideas|Inferences|Command.of.Evidence/i.test(meta) ? 'Information and Ideas' : (meta.match(/Information and Ideas|Expression of Ideas|Standard English Conventions/) || ['Craft and Structure'])[0],
+      topic: /words?.in.context/i.test(meta) ? 'Words in Context' : /Text.Structure/i.test(meta) ? 'Text Structure and Purpose' : /Cross.?Text/i.test(meta) ? 'Cross-Text Connections' : /Central.Ideas/i.test(meta) ? 'Central Ideas and Details' : /Inferences/i.test(meta) ? 'Inferences' : /Command.of.Evidence/i.test(meta) ? 'Command of Evidence' : 'Imported',
+      difficulty: ((all.match(/Question Difficulty:\s*(Easy|Medium|Hard)/) || filename.match(/(easy|medium|hard)/i) || [0, 'medium'])[1]).toUpperCase(),
+      prompt: b.slice(ask, end + 1).map((l) => l.t).join(' '), choices, answerIndex: 'ABCD'.indexOf(letter),
+      explanation: rest.slice(0, stop < 0 ? undefined : stop).map((l) => l.t).join(' '),
+      crop: { page: b[head].p, top: heights[b[head].p] - b[head].y + 12.5, bottom: heights[b[head].p] - b[ask].y - 13 },
+      alt: b.slice(head + 1, ask).map((l) => l.t).join(' ') };
+  });
+}
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+const qbDB = (mode, run_) => new Promise((ok, no) => { const o = indexedDB.open('prepplus_import', 1);
+  o.onupgradeneeded = () => o.result.createObjectStore('q', { keyPath: 'id' });
+  o.onerror = () => no(o.error);
+  o.onsuccess = () => { const t = o.result.transaction('q', mode), r = run_(t.objectStore('q')); t.oncomplete = () => ok(r.result); t.onerror = () => no(t.error); }; });
+const addImported = (list) => list.forEach((q) => { [POOL, QUESTIONS].forEach((a) => { const i = a.findIndex((x) => x.id === q.id); if (i < 0) a.push(q); else a[i] = q; }); });
+qbDB('readonly', (s) => s.getAll()).then((list) => { if (list.length) { addImported(list); if (page !== 'Run') render(); } }).catch(() => {});
+async function importPdfs(files) {
+  const say = (t) => { const el = document.getElementById('qb-status'); if (el) el.textContent = t; };
+  try {
+    if (!window.pdfjsLib) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = PDFJS + 'pdf.min.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    let added = 0, skipped = 0;
+    for (const file of files) {
+      say(`Reading ${file.name}…`);
+      const doc = await pdfjsLib.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise;
+      const found = await parsePdf(doc, file.name), good = [], pages = {};
+      for (const q of found) {
+        if (q.bad) { skipped++; continue; }
+        const { page: n, top, bottom } = q.crop, k = 2;
+        if (!pages[n]) { const p = await doc.getPage(n), v = p.getViewport({ scale: k }), c = document.createElement('canvas'); c.width = v.width; c.height = v.height; await p.render({ canvasContext: c.getContext('2d'), viewport: v }).promise; pages[n] = c; }
+        const c = document.createElement('canvas'); c.width = pages[n].width - 24 * k; c.height = Math.max(1, (bottom - top) * k);
+        c.getContext('2d').drawImage(pages[n], 12 * k, top * k, c.width, c.height, 0, 0, c.width, c.height);
+        q.figure = `<img src="${c.toDataURL('image/png')}" alt="${esc(q.alt)}">`; q.passage = '';
+        delete q.crop; delete q.alt; good.push(q);
+      }
+      if (good.length) await qbDB('readwrite', (s) => { good.forEach((q) => s.put(q)); return {}; });
+      addImported(good); added += good.length;
+    }
+    render(); say(`Imported ${added} questions${skipped ? `, skipped ${skipped} that could not be read` : ''}.`);
+  } catch (e) { say('Import failed. Check your connection and that the files are question bank PDFs, then try again.'); }
+}
+document.addEventListener('change', (e) => { if (e.target.id === 'qb-file') importPdfs([...e.target.files]); });
+actions.qbForget = () => { if (confirm('Remove all imported questions from this device?')) qbDB('readwrite', (s) => s.clear()).then(() => location.reload()); };
+const baseRun = views.Run;
+views.Run = () => {
+  if (!run.qb) return baseRun();
+  const id = run.ids[run.i], q = byId(id), a = run.answers[id], sel = a ? a.sel : run.pick, out = run.out[id] || [];
+  return `<div class="row">${btn('Go back', 'nav', 'Question Bank')}<span id="qb-time" class="muted">${clock()}</span><div>${btn('Shuffle', 'qbShuffle')} ${btn('Clear session', 'qbClear')}</div></div>
+    <div class="qb-bar"><b>${run.i + 1}</b>${btn(S.marks.includes(id) ? '★ Marked' : 'Mark for review', 'mark', id)} ${btn('Eliminate', 'qbElim', '', run.elim ? 'on' : '')}<span class="muted">${esc(q.topic)}</span></div>
+    <div class="qb-cols">${q.passage || q.figure || q.audioScript ? `<div class="card">${q.audioScript ? btn('Play recording', 'play', id) : ''}${body(q)}</div>` : ''}
+    <div class="card"><p class="pre">${esc(q.prompt)}</p>${isSpr(q) ? sprBox(sel, a) : ''}
+    ${q.choices.map((c, i) => `<button class="choice ${a && i === q.answerIndex ? 'good' : a && sel === i ? 'bad' : sel === i ? 'sel' : ''} ${out.includes(String(i)) ? 'out' : ''}" data-act="pick" data-arg="${i}"><i>${'ABCD'[i]}</i><span>${esc(c)}</span></button>`).join('')}
+    ${a ? `<div class="note pre"><b>${a.ok ? 'Correct.' : 'Not correct. Answer: ' + esc(key(q))}</b><br>${esc(q.explanation)}</div>` : ''}</div></div>
+    <div class="qb-foot">${btn('Previous', 'go', run.i - 1, '', !run.i)}<label>Question <select id="qb-jump">${run.ids.map((x, i) => `<option value="${i}" ${i === run.i ? 'selected' : ''}>${i + 1}</option>`).join('')}</select> of ${run.ids.length}</label><div>${btn('Check', 'check', '', '', !!a || (run.pick === null && !isSpr(q)))} ${btn('Next', 'go', run.i + 1, 'blue', run.i === run.ids.length - 1)}</div></div>`;
+};
+document.addEventListener('change', (e) => { if (e.target.id === 'qb-jump') { actions.go(e.target.value); render(); } });
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-act]');
   if (!el || el.disabled) return;
